@@ -35,7 +35,7 @@ a:focus-visible,
   display: block;
   width: auto;
   height: auto;
-  max-height: 60px;
+  max-height: 90px;
 }
 
 .affiliations {
@@ -78,6 +78,12 @@ a:focus-visible,
   flex-wrap: wrap;
   justify-content: center;
   gap: .65rem;
+}
+
+.publication-status {
+  margin-block-start: .35rem;
+  color: #51565d;
+  font-size: .875rem;
 }
 
 .publication-links .icon img {
@@ -354,10 +360,12 @@ a:focus-visible,
   font-size: .875rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
-.table-scroll th,
-.table-scroll td {
+.table-scroll table th,
+.table-scroll table td {
   padding: .55rem .6rem;
   text-align: center;
 }
@@ -366,16 +374,29 @@ a:focus-visible,
   background: #f3f4f6;
 }
 
-.table-scroll tbody tr {
+.table-scroll tbody tr > * {
   border-block-start: 1px solid #e6e8eb;
 }
 
 .table-scroll thead tr:first-child th:first-child,
 .table-scroll tbody th {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  border-inline-end: 1px solid #e2e5e9;
   text-align: left;
 }
 
-.our-results {
+.table-scroll thead tr:first-child th:first-child {
+  background: #f3f4f6;
+}
+
+.table-scroll tbody th {
+  background: #fff;
+}
+
+.our-results,
+.table-scroll .our-results th {
   background: #edf3fa;
   font-weight: 650;
 }

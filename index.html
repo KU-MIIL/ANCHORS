@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans&amp;display=swap">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/nerfies.css">
-  <link rel="stylesheet" href="./static/css/trans.css?v=b11d9888c9">
+  <link rel="stylesheet" href="./static/css/trans.css?v=2aeffeafcd">
   <script src="./static/js/comparisons.js" defer></script>
 </head>
 <body>
@@ -34,7 +34,7 @@
 
               <div class="is-size-5 publication-authors">
                 <span class="author-block"><a href="https://chaksseu.github.io/">Geonhee Han</a><sup>1</sup>,</span>
-                <span class="author-block">Youngseo Kim<sup>1</sup>,</span>
+                <span class="author-block"><a href="https://youngseo-kim.com/">Youngseo Kim</a><sup>1</sup>,</span>
                 <span class="author-block"><a href="https://dohyun-as.github.io/">Dohyun Kim</a><sup>1</sup>,</span>
                 <span class="author-block"><a href="https://shp216.github.io/">Sehwan Park</a><sup>1</sup>,</span>
                 <span class="author-block"><a href="https://seung-kim.github.io/seungkim/">Seung Wook Kim</a><sup>2</sup>,</span>
@@ -58,7 +58,7 @@
                 </a>
               </div>
 
-              <nav class="publication-links" aria-label="Publication links">
+              <nav class="publication-links" aria-label="Publication links" aria-describedby="publication-status">
                 <span class="link-block">
                   <a href="./" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon" aria-hidden="true">
@@ -76,6 +76,7 @@
                   </a>
                 </span>
               </nav>
+              <p class="publication-status" id="publication-status">Paper and code links will be added when available.</p>
             </div>
           </div>
         </div>
@@ -98,7 +99,7 @@
     <section class="section project-section comparison-section" aria-labelledby="interactive-comparisons">
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered" id="interactive-comparisons">Interactive Comparisons</h2>
-        <p class="comparison-help has-text-centered" hidden>Drag the divider to compare the source image and TRANS output.</p>
+        <p class="comparison-help has-text-centered" hidden>Drag the divider or use the arrow keys to compare each source image with its TRANS output.</p>
         <div class="comparison-directions">
           <section class="comparison-direction" aria-labelledby="comparison-horse-to-zebra">
             <h3 class="comparison-direction-title" id="comparison-horse-to-zebra">Horse → <strong>Zebra</strong></h3>
@@ -466,9 +467,9 @@
           <figure>
             <a class="figure-link" href="./assets/affinity-order.webp" aria-label="Open the full-resolution affinity-order ablation figure">
               <img src="./assets/affinity-order.webp" width="1920" height="824" loading="lazy" decoding="async"
-                   alt="Horse-to-zebra and zebra-to-horse examples comparing different orders of the structure-preservation affinity.">
+                   alt="Horse-to-zebra and zebra-to-horse outputs using raw features and three orders of affinity for structure preservation.">
             </a>
-            <figcaption><strong>Affinity order.</strong> The translation examples compare structure preservation using different relation orders.</figcaption>
+            <figcaption><strong>Affinity order.</strong> After the input, the columns show results using raw features, then first-, second-, and third-order affinities.</figcaption>
           </figure>
         </div>
       </div>
