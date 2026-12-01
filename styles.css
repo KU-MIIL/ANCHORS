@@ -1,0 +1,292 @@
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.65;
+  color: #303236;
+  background-color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+.table-scroll:focus-visible {
+  outline: 2px solid #2455a4;
+  outline-offset: 3px;
+}
+
+.project-hero,
+.project-section {
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.project-hero {
+  max-width: 68rem;
+  padding-block: clamp(3rem, 7vw, 5rem) 2rem;
+  text-align: center;
+}
+
+h1,
+h2,
+h3 {
+  color: #25272b;
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5.15vw, 3.15rem);
+  font-weight: 735;
+  letter-spacing: -.04em;
+}
+
+.venue {
+  margin: .95rem 0 .4rem;
+  color: #852f32;
+  font-size: clamp(1.12rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+}
+
+.authors {
+  margin: 0;
+  font-size: clamp(1rem, 2.7vw, 1.15rem);
+}
+
+.authors span {
+  display: inline-block;
+}
+
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+  margin-block-start: 1.25rem;
+}
+
+.publication-links a {
+  padding: .36rem .95rem;
+  border-radius: 999px;
+  background: #303236;
+  color: #fff;
+  font-size: .9375rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.publication-links a:hover {
+  background: #50535a;
+}
+
+.project-section {
+  max-width: 72rem;
+  padding-block: 2rem;
+}
+
+.prose {
+  max-width: 57rem;
+}
+
+.project-section h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 3.8vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-align: center;
+  scroll-margin-block-start: 1rem;
+}
+
+.project-section p {
+  margin: .5rem 0 0;
+}
+
+.project-section h3 {
+  margin: 0 0 .55rem;
+  font-size: 1.13rem;
+}
+
+figure {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.feature-figure {
+  margin-inline: auto;
+}
+
+.figure-link {
+  display: block;
+  border: 1px solid #e5e7ea;
+  border-radius: .5rem;
+  background: #fff;
+}
+
+.figure-link:hover {
+  border-color: #8794a8;
+}
+
+.figure-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+figcaption {
+  margin: .55rem .15rem 0;
+  color: #51565d;
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+
+.method-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.table-section + .table-section {
+  margin-block-start: 1.8rem;
+}
+
+.table-scroll {
+  margin-block-start: .85rem;
+  overflow: auto;
+  border: 1px solid #e2e5e9;
+  border-radius: .5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: .55rem .6rem;
+  text-align: center;
+}
+
+thead {
+  color: #26292e;
+  background: #f3f4f6;
+}
+
+tbody tr {
+  border-block-start: 1px solid #e6e8eb;
+}
+
+thead tr:first-child th:first-child,
+tbody th {
+  text-align: left;
+}
+
+tbody th {
+  font-weight: 550;
+}
+
+.our-results {
+  background: #edf3fa;
+  font-weight: 650;
+}
+
+.project-section .subsection-heading {
+  margin: 1.35rem 0 .85rem;
+  text-align: center;
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem;
+}
+
+.citation-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-block-end: .75rem;
+}
+
+.citation-heading h2 {
+  margin: 0;
+}
+
+.citation-actions {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #51565d;
+  font-size: .875rem;
+}
+
+button {
+  padding: .42rem .75rem;
+  border: 1px solid #d3d7dd;
+  border-radius: .4rem;
+  background: #fff;
+  color: #303236;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f2f4f7;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow: auto;
+  border-radius: .5rem;
+  background: #f3f4f6;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.site-footer {
+  margin-block-start: 1rem;
+  padding: 1.2rem 1rem;
+  border-block-start: 1px solid #e6e8eb;
+  text-align: center;
+}
+
+.site-footer a {
+  color: #3b4d68;
+}
+
+@media (max-width: 48rem) {
+  .method-details {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  .figure-grid {
+    grid-template-columns: 1fr;
+  }
+}

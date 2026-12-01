@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TRANS uses anchored feature alignment and structural preservation for unpaired image-to-image translation. AAAI 2027 project page.">
+  <meta property="og:title" content="TRANS · Unpaired Image-to-Image Translation">
+  <meta property="og:description" content="Anchored feature alignment and structural preservation for unpaired image translation.">
+  <meta property="og:type" content="website">
+  <title>TRANS · Unpaired Image-to-Image Translation</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./citation.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="project-hero">
+      <h1>Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation</h1>
+      <p class="venue">AAAI 2027</p>
+      <p class="authors">
+        <span>Geonhee Han,</span>
+        <span>Youngseo Kim,</span>
+        <span>Dohyun Kim,</span>
+        <span>Sehwan Park,</span>
+        <span>Seung Wook Kim,</span>
+        <span>Paul Hongsuck Seo</span>
+      </p>
+      <nav class="publication-links" aria-label="Project links">
+        <a href="https://github.com/KU-MIIL/TRANS">GitHub</a>
+        <a href="#quantitative">Results</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </header>
+
+    <section class="project-section prose" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p><strong>TRANS</strong> learns to translate between image domains using independently collected source and target images. It establishes explicit correspondences in feature space through two objectives. Anchored feature alignment finds semantically related regions in real and translated target-domain images, while structural preservation uses higher-order feature affinities to retain the source layout. Deterministic inversion couples these objectives to pretrained generative trajectories without modifying the backbone architecture. We evaluate TRANS on Horse↔Zebra and Day↔Night translation and on MRI↔CT translation from SynthRAD2023.</p>
+    </section>
+
+    <section class="project-section" aria-labelledby="method">
+      <h2 id="method">Method</h2>
+      <figure class="feature-figure">
+        <a class="figure-link" href="./assets/pipeline.webp" aria-label="Open the full-resolution method diagram">
+          <img src="./assets/pipeline.webp" width="1920" height="699" decoding="async"
+               alt="The original TRANS method diagram. The left panel aligns features using target-domain anchors. The right panel matches higher-order source and translated feature relations.">
+        </a>
+        <figcaption>Target-domain anchors supervise appearance adaptation, while intra-image feature relations supervise source-structure preservation.</figcaption>
+      </figure>
+      <div class="method-details">
+        <div>
+          <h3>Anchored Feature Alignment</h3>
+          <p>Each real target feature serves as an anchor. It retrieves affinity-weighted features from real and translated target-domain pools. Matching the two aggregated features aligns semantically related regions across unpaired images.</p>
+        </div>
+        <div>
+          <h3>Structural Preservation</h3>
+          <p>TRANS compares relations between feature-affinity profiles in the source and translated images. These higher-order relations capture spatial structure while reducing sensitivity to changes in local appearance.</p>
+        </div>
+        <div>
+          <h3>Latent Coupling</h3>
+          <p>Deterministic inversion maps the source image to a latent state. Generation starts from that state with target-domain conditioning, so the same training objectives can be used across diffusion and flow backbones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="quantitative">
+      <h2 id="quantitative">Quantitative Results</h2>
+      <div class="table-section">
+        <h3 id="natural-results">Natural-image translation</h3>
+        <p>Under the same SD-Turbo backbone, TRANS improves FID and DINO structure distance (DSD) over CycleGAN-Turbo in all four directions.</p>
+        <div class="table-scroll" role="region" aria-labelledby="natural-results" tabindex="0">
+          <table aria-labelledby="natural-results">
+            <colgroup span="2"></colgroup>
+            <colgroup span="2"></colgroup>
+            <colgroup span="2"></colgroup>
+            <colgroup span="2"></colgroup>
+            <colgroup span="2"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Method</th>
+                <th scope="col" rowspan="2">Backbone</th>
+                <th scope="colgroup" colspan="2">Horse → Zebra</th>
+                <th scope="colgroup" colspan="2">Zebra → Horse</th>
+                <th scope="colgroup" colspan="2">Day → Night</th>
+                <th scope="colgroup" colspan="2">Night → Day</th>
+              </tr>
+              <tr>
+                <th scope="col">FID ↓</th><th scope="col">DSD ↓</th>
+                <th scope="col">FID ↓</th><th scope="col">DSD ↓</th>
+                <th scope="col">FID ↓</th><th scope="col">DSD ↓</th>
+                <th scope="col">FID ↓</th><th scope="col">DSD ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">SDEdit</th>
+              <td>SD3</td> <td>52.5</td> <td>6.2</td> <td>173.6</td> <td>6.7</td> <td>139.0</td> <td>4.7</td> <td>150.2</td> <td>6.5</td>
+            </tr>
+            <tr>
+              <th scope="row">FlowEdit</th>
+              <td>SD3</td> <td>66.2</td> <td>3.8</td> <td>151.3</td> <td>4.0</td> <td>108.8</td> <td>2.3</td> <td>130.5</td> <td>3.0</td>
+            </tr>
+            <tr>
+              <th scope="row">FlowAlign</th>
+              <td>SD3</td> <td>44.4</td> <td>6.5</td> <td>166.5</td> <td>6.2</td> <td>109.7</td> <td>0.9</td> <td>123.1</td> <td>1.9</td>
+            </tr>
+            <tr>
+              <th scope="row">CycleGAN-Turbo</th>
+              <td>SD-Turbo</td> <td>45.7</td> <td>2.4</td> <td>128.6</td> <td>2.1</td> <td>41.1</td> <td>3.1</td> <td>57.9</td> <td>3.3</td>
+            </tr>
+            <tr>
+              <th scope="row">CycleVAR</th>
+              <td>Infinity</td> <td>41.1</td> <td>2.1</td> <td>126.4</td> <td>2.6</td> <td>38.9</td> <td>3.5</td> <td>52.8</td> <td>3.4</td>
+            </tr>
+            <tr class="our-results">
+              <th scope="row">TRANS</th>
+              <td>SD-Turbo</td> <td>41.5</td> <td>1.5</td> <td>112.3</td> <td>2.0</td> <td>37.7</td> <td>2.5</td> <td>54.9</td> <td>3.1</td>
+            </tr>
+            <tr class="our-results">
+              <th scope="row">TRANS</th>
+              <td>PixelGen</td> <td>37.8</td> <td>1.8</td> <td>109.2</td> <td>1.8</td> <td>36.2</td> <td>2.7</td> <td>53.0</td> <td>3.3</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-section">
+        <h3 id="medical-results">Medical cross-modality translation</h3>
+        <p>On the SynthRAD2023 benchmark, MRI and CT training subjects are disjoint. Paired images are used for evaluation. TRANS records the lowest FID among the compared methods in both directions.</p>
+        <div class="table-scroll" role="region" aria-labelledby="medical-results" tabindex="0">
+          <table aria-labelledby="medical-results">
+            <colgroup></colgroup>
+            <colgroup span="4"></colgroup>
+            <colgroup span="4"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Method</th>
+                <th scope="colgroup" colspan="4">MRI → CT</th>
+                <th scope="colgroup" colspan="4">CT → MRI</th>
+              </tr>
+              <tr>
+                <th scope="col">FID ↓</th><th scope="col">MAE ↓</th>
+                <th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th>
+                <th scope="col">FID ↓</th><th scope="col">MAE ↓</th>
+                <th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">SDEdit</th>
+              <td>213.2</td> <td>0.0979</td> <td>14.6</td> <td>0.5064</td> <td>169.0</td> <td>0.0965</td> <td>14.3</td> <td>0.5295</td>
+            </tr>
+            <tr>
+              <th scope="row">FlowEdit</th>
+              <td>190.5</td> <td>0.0893</td> <td>15.3</td> <td>0.4648</td> <td>156.5</td> <td>0.0889</td> <td>15.1</td> <td>0.5449</td>
+            </tr>
+            <tr>
+              <th scope="row">FlowAlign</th>
+              <td>170.4</td> <td>0.0834</td> <td>15.9</td> <td>0.4422</td> <td>180.5</td> <td>0.0839</td> <td>15.8</td> <td>0.4739</td>
+            </tr>
+            <tr>
+              <th scope="row">CycleGAN-Turbo</th>
+              <td>92.2</td> <td>0.0564</td> <td>18.5</td> <td>0.7500</td> <td>138.0</td> <td>0.0819</td> <td>15.5</td> <td>0.6519</td>
+            </tr>
+            <tr>
+              <th scope="row">CycleVAR</th>
+              <td>81.3</td> <td>0.0674</td> <td>17.6</td> <td>0.6535</td> <td>79.5</td> <td>0.0866</td> <td>15.1</td> <td>0.6133</td>
+            </tr>
+            <tr class="our-results">
+              <th scope="row">TRANS</th>
+              <td>71.2</td> <td>0.0383</td> <td>20.7</td> <td>0.7896</td> <td>67.3</td> <td>0.0793</td> <td>15.6</td> <td>0.6616</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="qualitative">
+      <h2 id="qualitative">Qualitative Results</h2>
+      <h3 class="subsection-heading">Natural images</h3>
+      <div class="figure-grid">
+        <figure>
+          <a class="figure-link" href="./assets/horse-to-zebra.webp" aria-label="Open the full-resolution horse-to-zebra comparison">
+            <img src="./assets/horse-to-zebra.webp" width="1920" height="1246" loading="lazy" decoding="async"
+                 alt="Horse-to-zebra outputs for the same input images, arranged in columns by baseline method and TRANS.">
+          </a>
+          <figcaption>Horse → Zebra</figcaption>
+        </figure>
+        <figure>
+          <a class="figure-link" href="./assets/zebra-to-horse.webp" aria-label="Open the full-resolution zebra-to-horse comparison">
+            <img src="./assets/zebra-to-horse.webp" width="1920" height="1246" loading="lazy" decoding="async"
+                 alt="Zebra-to-horse outputs for the same input images, arranged in columns by baseline method and TRANS.">
+          </a>
+          <figcaption>Zebra → Horse</figcaption>
+        </figure>
+        <figure>
+          <a class="figure-link" href="./assets/day-to-night.webp" aria-label="Open the full-resolution day-to-night comparison">
+            <img src="./assets/day-to-night.webp" width="1920" height="1246" loading="lazy" decoding="async"
+                 alt="Day-to-night driving scenes compared across the baseline methods and TRANS.">
+          </a>
+          <figcaption>Day → Night</figcaption>
+        </figure>
+        <figure>
+          <a class="figure-link" href="./assets/night-to-day.webp" aria-label="Open the full-resolution night-to-day comparison">
+            <img src="./assets/night-to-day.webp" width="1920" height="1246" loading="lazy" decoding="async"
+                 alt="Night-to-day driving scenes compared across the baseline methods and TRANS.">
+          </a>
+          <figcaption>Night → Day</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="subsection-heading">MRI and CT</h3>
+      <figure class="feature-figure">
+        <a class="figure-link" href="./assets/mri-ct.webp" aria-label="Open the full-resolution MRI and CT comparison">
+          <img src="./assets/mri-ct.webp" width="1920" height="517" loading="lazy" decoding="async"
+               alt="MRI-to-CT and CT-to-MRI comparisons showing source slices, baseline outputs, TRANS outputs, and paired targets.">
+        </a>
+        <figcaption>Cross-modality translation on SynthRAD2023. The final column shows the paired targets used for evaluation. † denotes CycleGAN-Turbo.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section" aria-labelledby="ablation">
+      <h2 id="ablation">Ablation Studies</h2>
+      <div class="figure-grid">
+        <figure>
+          <a class="figure-link" href="./assets/training-objectives.webp" aria-label="Open the full-resolution training-objective ablation figure">
+            <img src="./assets/training-objectives.webp" width="1920" height="817" loading="lazy" decoding="async"
+                 alt="Horse-to-zebra and zebra-to-horse examples showing how removing training objectives changes the outputs.">
+          </a>
+          <figcaption><strong>Training objectives.</strong> From left to right after the input: alignment only, structural preservation only, both objectives, and both objectives with the adversarial term.</figcaption>
+        </figure>
+        <figure>
+          <a class="figure-link" href="./assets/affinity-order.webp" aria-label="Open the full-resolution affinity-order ablation figure">
+            <img src="./assets/affinity-order.webp" width="1920" height="824" loading="lazy" decoding="async"
+                 alt="Horse-to-zebra and zebra-to-horse examples comparing different orders of the structure-preservation affinity.">
+          </a>
+          <figcaption><strong>Affinity order.</strong> The translation examples compare structure preservation using different relation orders.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section prose" aria-labelledby="bibtex">
+      <div class="citation-heading">
+        <h2 id="bibtex">BibTeX</h2>
+        <div class="citation-actions">
+          <span id="copy-status" role="status"></span>
+          <button type="button" id="copy-citation" hidden>Copy BibTeX</button>
+        </div>
+      </div>
+      <pre><code id="citation">@inproceedings{han2027trans,
+  title     = {Unpaired Image-to-Image Translation via Anchored
+               Feature Alignment and Structural Preservation},
+  author    = {Han, Geonhee and Kim, Youngseo and Kim, Dohyun and
+               Park, Sehwan and Kim, Seung Wook and Seo, Paul Hongsuck},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a href="https://github.com/KU-MIIL">KU-MIIL</a>
+  </footer>
+</body>
+</html>
