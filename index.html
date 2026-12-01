@@ -30,9 +30,9 @@
                   <span class="conference-copy">
                     <img class="conference-logo" src="./static/images/aaai-27.png" alt="" width="4317" height="4025">
                     <span class="conference-name">
-                      <span>The 41st Annual AAAI</span>
-                      <span>Conference on Artificial</span>
-                      <span>Intelligence</span>
+                      <span>The 41st Annual</span>
+                      <span>AAAI Conference on</span>
+                      <span>Artificial Intelligence</span>
                     </span>
                     <span class="conference-description">
                       <span>February 16 – February 23, 2027</span>
@@ -113,115 +113,214 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered" id="interactive-comparisons">Interactive Comparisons</h2>
         <p class="comparison-help has-text-centered" hidden>Drag the divider to compare the source image and TRANS output.</p>
-        <div class="comparison-grid">
-          <figure class="comparison-example">
-            <div class="comparison-stage">
-              <div class="comparison-layer comparison-source">
-                <img src="./assets/comparisons/horse-to-zebra-source.webp"
-                     width="256" height="256" loading="lazy" decoding="async" alt="A dark horse standing in a grassy field">
-                <span class="comparison-label" aria-hidden="true">Source</span>
-              </div>
-              <div class="comparison-layer comparison-output">
-                <img src="./assets/comparisons/horse-to-zebra-trans.webp"
-                     width="256" height="256" loading="lazy" decoding="async" alt="TRANS output with zebra stripes in the same grassy field">
-                <span class="comparison-label" aria-hidden="true">TRANS</span>
-              </div>
-              <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
-              <input class="comparison-range" type="range" min="0" max="100" value="50"
-                     aria-label="Horse-to-zebra comparison" hidden>
+        <div class="comparison-directions">
+          <section class="comparison-direction" aria-labelledby="comparison-horse-to-zebra">
+            <h3 class="comparison-direction-title" id="comparison-horse-to-zebra">Horse → <strong>Zebra</strong></h3>
+            <div class="comparison-pair">
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/horse-to-zebra-source.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="A dark horse standing in a grassy field">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/horse-to-zebra-trans.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output with zebra stripes in the same grassy field">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Horse to Zebra, example 1" hidden>
+                </div>
+              </figure>
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/horse-to-zebra-2-source.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="Close-up of a dark horse’s head">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/horse-to-zebra-2-trans.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output with zebra markings in the same close-up">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Horse to Zebra, example 2" hidden>
+                </div>
+              </figure>
             </div>
-            <figcaption>Horse → <strong>Zebra</strong></figcaption>
-          </figure>
-          <figure class="comparison-example">
-            <div class="comparison-stage">
-              <div class="comparison-layer comparison-source">
-                <img src="./assets/comparisons/zebra-to-horse-source.webp"
-                     width="256" height="256" loading="lazy" decoding="async" alt="A zebra grazing on a lawn">
-                <span class="comparison-label" aria-hidden="true">Source</span>
-              </div>
-              <div class="comparison-layer comparison-output">
-                <img src="./assets/comparisons/zebra-to-horse-trans.webp"
-                     width="256" height="256" loading="lazy" decoding="async" alt="TRANS output of a brown horse grazing on the same lawn">
-                <span class="comparison-label" aria-hidden="true">TRANS</span>
-              </div>
-              <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
-              <input class="comparison-range" type="range" min="0" max="100" value="50"
-                     aria-label="Zebra-to-horse comparison" hidden>
+          </section>
+
+          <section class="comparison-direction" aria-labelledby="comparison-zebra-to-horse">
+            <h3 class="comparison-direction-title" id="comparison-zebra-to-horse">Zebra → <strong>Horse</strong></h3>
+            <div class="comparison-pair">
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/zebra-to-horse-source.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="A zebra grazing on a lawn">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/zebra-to-horse-trans.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output of a brown horse grazing on the same lawn">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Zebra to Horse, example 1" hidden>
+                </div>
+              </figure>
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/zebra-to-horse-2-source.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="Close-up of a zebra on a sunny hillside">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/zebra-to-horse-2-trans.webp"
+                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output of a horse in the same hillside close-up">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Zebra to Horse, example 2" hidden>
+                </div>
+              </figure>
             </div>
-            <figcaption>Zebra → <strong>Horse</strong></figcaption>
-          </figure>
-          <figure class="comparison-example">
-            <div class="comparison-stage">
-              <div class="comparison-layer comparison-source">
-                <img src="./assets/comparisons/day-to-night-source.webp"
-                     width="392" height="393" loading="lazy" decoding="async" alt="A yellow taxi on a city street in daylight">
-                <span class="comparison-label" aria-hidden="true">Source</span>
-              </div>
-              <div class="comparison-layer comparison-output">
-                <img src="./assets/comparisons/day-to-night-trans.webp"
-                     width="433" height="433" loading="lazy" decoding="async" alt="TRANS output of the same taxi and city street at night">
-                <span class="comparison-label" aria-hidden="true">TRANS</span>
-              </div>
-              <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
-              <input class="comparison-range" type="range" min="0" max="100" value="50"
-                     aria-label="Day-to-night comparison" hidden>
+          </section>
+
+          <section class="comparison-direction" aria-labelledby="comparison-day-to-night">
+            <h3 class="comparison-direction-title" id="comparison-day-to-night">Day → <strong>Night</strong></h3>
+            <div class="comparison-pair">
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/day-to-night-source.webp"
+                         width="392" height="393" loading="lazy" decoding="async" alt="A yellow taxi on a city street in daylight">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/day-to-night-trans.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="TRANS output of the same taxi and city street at night">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Day to Night, example 1" hidden>
+                </div>
+              </figure>
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/day-to-night-2-source.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="Traffic beneath a bright sky on a tree-lined road">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/day-to-night-2-trans.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="TRANS output of the same road and traffic at night">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Day to Night, example 2" hidden>
+                </div>
+              </figure>
             </div>
-            <figcaption>Day → <strong>Night</strong></figcaption>
-          </figure>
-          <figure class="comparison-example">
-            <div class="comparison-stage">
-              <div class="comparison-layer comparison-source">
-                <img src="./assets/comparisons/night-to-day-source.webp"
-                     width="392" height="393" loading="lazy" decoding="async" alt="An urban intersection photographed at night">
-                <span class="comparison-label" aria-hidden="true">Source</span>
-              </div>
-              <div class="comparison-layer comparison-output">
-                <img src="./assets/comparisons/night-to-day-trans.webp"
-                     width="433" height="433" loading="lazy" decoding="async" alt="TRANS output of the same intersection in daylight">
-                <span class="comparison-label" aria-hidden="true">TRANS</span>
-              </div>
-              <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
-              <input class="comparison-range" type="range" min="0" max="100" value="50"
-                     aria-label="Night-to-day comparison" hidden>
+          </section>
+
+          <section class="comparison-direction" aria-labelledby="comparison-night-to-day">
+            <h3 class="comparison-direction-title" id="comparison-night-to-day">Night → <strong>Day</strong></h3>
+            <div class="comparison-pair">
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/night-to-day-source.webp"
+                         width="392" height="393" loading="lazy" decoding="async" alt="An urban intersection photographed at night">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/night-to-day-trans.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="TRANS output of the same intersection in daylight">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Night to Day, example 1" hidden>
+                </div>
+              </figure>
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/night-to-day-2-source.webp"
+                         width="392" height="393" loading="lazy" decoding="async" alt="A roadway beneath an overpass at night">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/night-to-day-2-trans.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="TRANS output of the same roadway and overpass in daylight">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="Night to Day, example 2" hidden>
+                </div>
+              </figure>
             </div>
-            <figcaption>Night → <strong>Day</strong></figcaption>
-          </figure>
-          <figure class="comparison-example">
-            <div class="comparison-stage">
-              <div class="comparison-layer comparison-source">
-                <img src="./assets/comparisons/mri-to-ct-source.webp"
-                     width="433" height="433" loading="lazy" decoding="async" alt="Input axial MRI slice">
-                <span class="comparison-label" aria-hidden="true">Source</span>
-              </div>
-              <div class="comparison-layer comparison-output">
-                <img src="./assets/comparisons/mri-to-ct-trans.webp"
-                     width="433" height="433" loading="lazy" decoding="async" alt="CT slice synthesized by TRANS from the input MRI">
-                <span class="comparison-label" aria-hidden="true">TRANS</span>
-              </div>
-              <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
-              <input class="comparison-range" type="range" min="0" max="100" value="50"
-                     aria-label="MRI-to-CT comparison" hidden>
+          </section>
+
+          <section class="comparison-direction" aria-labelledby="comparison-mri-to-ct">
+            <h3 class="comparison-direction-title" id="comparison-mri-to-ct">MRI → <strong>CT</strong></h3>
+            <div class="comparison-pair">
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/mri-to-ct-source.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="Input axial MRI slice">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/mri-to-ct-trans.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="CT slice synthesized by TRANS from the input MRI">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="MRI to CT, example 1" hidden>
+                </div>
+              </figure>
+              <p class="comparison-pending">Second example pending.</p>
             </div>
-            <figcaption>MRI → <strong>CT</strong></figcaption>
-          </figure>
-          <figure class="comparison-example">
-            <div class="comparison-stage">
-              <div class="comparison-layer comparison-source">
-                <img src="./assets/comparisons/ct-to-mri-source.webp"
-                     width="433" height="433" loading="lazy" decoding="async" alt="Input axial CT slice">
-                <span class="comparison-label" aria-hidden="true">Source</span>
-              </div>
-              <div class="comparison-layer comparison-output">
-                <img src="./assets/comparisons/ct-to-mri-trans.webp"
-                     width="433" height="433" loading="lazy" decoding="async" alt="MRI slice synthesized by TRANS from the input CT">
-                <span class="comparison-label" aria-hidden="true">TRANS</span>
-              </div>
-              <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
-              <input class="comparison-range" type="range" min="0" max="100" value="50"
-                     aria-label="CT-to-MRI comparison" hidden>
+          </section>
+
+          <section class="comparison-direction" aria-labelledby="comparison-ct-to-mri">
+            <h3 class="comparison-direction-title" id="comparison-ct-to-mri">CT → <strong>MRI</strong></h3>
+            <div class="comparison-pair">
+              <figure class="comparison-example">
+                <div class="comparison-stage">
+                  <div class="comparison-layer comparison-source">
+                    <img src="./assets/comparisons/ct-to-mri-source.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="Input axial CT slice">
+                    <span class="comparison-label" aria-hidden="true">Source</span>
+                  </div>
+                  <div class="comparison-layer comparison-output">
+                    <img src="./assets/comparisons/ct-to-mri-trans.webp"
+                         width="433" height="433" loading="lazy" decoding="async" alt="MRI slice synthesized by TRANS from the input CT">
+                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                  </div>
+                  <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
+                  <input class="comparison-range" type="range" min="0" max="100" value="50"
+                         aria-label="CT to MRI, example 1" hidden>
+                </div>
+              </figure>
+              <p class="comparison-pending">Second example pending.</p>
             </div>
-            <figcaption>CT → <strong>MRI</strong></figcaption>
-          </figure>
+          </section>
         </div>
       </div>
     </section>
@@ -434,6 +533,13 @@
             <figcaption><strong>Affinity order.</strong> The translation examples compare structure preservation using different relation orders.</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section project-section" aria-labelledby="bibtex">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3" id="bibtex">BibTeX</h2>
+        <p>The BibTeX entry will be added after publication.</p>
       </div>
     </section>
   </main>
