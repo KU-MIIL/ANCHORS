@@ -27,12 +27,9 @@ a:focus-visible,
 
 .conference-mark {
   display: inline-grid;
-  grid-template-columns: clamp(2.5rem, 10vw, 5.25rem) minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(.75rem, 2.3vw, 1.2rem);
-  row-gap: .65rem;
-  width: min(100%, 37.5rem);
-  padding: clamp(.9rem, 2.3vw, 1.65rem);
+  grid-template-columns: minmax(0, 1.74fr) minmax(0, 1fr);
+  width: min(100%, 54.625rem);
+  aspect-ratio: 874 / 265;
   background: #003973;
   color: #fff;
   font-family: "Google Sans", "Noto Sans", sans-serif;
@@ -44,14 +41,24 @@ a:focus-visible,
   color: #fff;
 }
 
-.conference-mark img {
+.conference-copy {
+  display: grid;
+  grid-template-columns: clamp(2.5rem, 8vw, 5rem) minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(.75rem, 2.3vw, 1.15rem);
+  row-gap: .65rem;
+  padding: clamp(.875rem, 2.2vw, 1.6rem);
+}
+
+.conference-logo {
   display: block;
   width: 100%;
   height: auto;
 }
 
 .conference-name {
-  font-size: clamp(1.35rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.35rem, 3.2vw, 2.2rem);
   font-weight: 500;
   line-height: 1.13;
   text-wrap: balance;
@@ -59,7 +66,7 @@ a:focus-visible,
 
 .conference-description {
   grid-column: 2;
-  font-size: clamp(.7rem, 1.35vw, .825rem);
+  font-size: clamp(.7rem, 1.3vw, .8rem);
   font-weight: 700;
   letter-spacing: .035em;
   line-height: 1.4;
@@ -70,22 +77,45 @@ a:focus-visible,
   white-space: nowrap;
 }
 
+.conference-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.conference-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% center;
+}
+
 @media (min-width: 48rem) {
   .conference-name > span {
     display: block;
   }
 }
 
-@media (min-width: 35rem) {
+@media (min-width: 44rem) {
   .conference-location::before {
     margin-inline-end: .24em;
     content: "|";
   }
 }
 
-@media (max-width: 34.99rem) {
+@media (max-width: 43.99rem) {
+  .conference-mark {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+  }
+
   .conference-location {
     display: block;
+  }
+
+  .conference-photo {
+    aspect-ratio: 3 / 1;
   }
 }
 
