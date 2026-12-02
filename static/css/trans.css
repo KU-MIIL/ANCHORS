@@ -100,6 +100,11 @@ a:focus-visible,
   scroll-margin-block-start: 1rem;
 }
 
+.bibtex-entry {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .abstract-copy {
   text-align: left;
 }
