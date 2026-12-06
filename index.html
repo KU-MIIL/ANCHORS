@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TRANS uses anchored feature alignment and structural preservation for unpaired image-to-image translation. AAAI 2027 project page.">
-  <meta property="og:title" content="TRANS · Unpaired Image-to-Image Translation">
-  <meta property="og:description" content="Anchored feature alignment and structural preservation for unpaired image translation.">
+  <meta name="description" content="ANCHORS uses anchored feature alignment and structural preservation for unpaired image-to-image translation. AAAI 2027 project page.">
+  <meta property="og:title" content="ANCHORS · Unpaired Image-to-Image Translation">
+  <meta property="og:description" content="ANCHORS uses target-domain features as anchors and preserves source structure for unpaired image translation.">
   <meta property="og:type" content="website">
-  <title>TRANS · Unpaired Image-to-Image Translation</title>
+  <title>ANCHORS · Unpaired Image-to-Image Translation</title>
   <link rel="icon" type="image/png" href="./static/images/favicon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans&amp;display=swap">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
@@ -89,7 +89,7 @@
           <div class="column is-four-fifths">
             <h2 class="title is-3" id="abstract">Abstract</h2>
             <div class="content abstract-copy">
-              <p><strong>TRANS</strong> learns to translate between image domains using independently collected source and target images. It establishes explicit correspondences in feature space through two objectives. Anchored feature alignment finds semantically related regions in real and translated target-domain images, while structural preservation uses higher-order feature affinities to retain the source layout. Deterministic inversion couples these objectives to pretrained generative trajectories without modifying the backbone architecture. We evaluate TRANS on Horse↔Zebra and Day↔Night translation and on MRI↔CT translation from SynthRAD2023.</p>
+              <p><strong>ANCHORS</strong> learns to translate between image domains using independently collected source and target images. Its name combines “ANCHOR” from Anchored Feature Alignment with “S” from Structural Preservation. The method establishes explicit correspondences in feature space through two objectives. Anchored feature alignment finds semantically related regions in real and translated target-domain images, while structural preservation uses higher-order feature affinities to retain the source layout. Deterministic inversion couples these objectives to pretrained generative trajectories without modifying the backbone architecture. We evaluate ANCHORS on Horse↔Zebra and Day↔Night translation and on MRI↔CT translation from SynthRAD2023.</p>
             </div>
           </div>
         </div>
@@ -99,7 +99,7 @@
     <section class="section project-section comparison-section" aria-labelledby="interactive-comparisons">
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered" id="interactive-comparisons">Interactive Comparisons</h2>
-        <p class="comparison-help has-text-centered" hidden>Drag the divider or use the arrow keys to compare each source image with its TRANS output.</p>
+        <p class="comparison-help has-text-centered" hidden>Drag the divider or use the arrow keys to compare each source image with its ANCHORS output.</p>
         <div class="comparison-directions">
           <section class="comparison-direction" aria-labelledby="comparison-horse-to-zebra">
             <h3 class="comparison-direction-title" id="comparison-horse-to-zebra">Horse → <strong>Zebra</strong></h3>
@@ -113,8 +113,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/h2z-01-trans.png"
-                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output of a zebra in the same field">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="256" height="256" loading="lazy" decoding="async" alt="ANCHORS output of a zebra in the same field">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -130,8 +130,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/h2z-08-trans.png"
-                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output of a zebra beside the same fence">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="256" height="256" loading="lazy" decoding="async" alt="ANCHORS output of a zebra beside the same fence">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -153,8 +153,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/z2h-06-trans.png"
-                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output of a horse in the same scrubland">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="256" height="256" loading="lazy" decoding="async" alt="ANCHORS output of a horse in the same scrubland">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -170,8 +170,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/z2h-03-trans.png"
-                         width="256" height="256" loading="lazy" decoding="async" alt="TRANS output of horses on the same track">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="256" height="256" loading="lazy" decoding="async" alt="ANCHORS output of horses on the same track">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -193,8 +193,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/d2n-02-trans.png"
-                         width="512" height="512" loading="lazy" decoding="async" alt="TRANS output of the same bus and crosswalk at night">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="512" height="512" loading="lazy" decoding="async" alt="ANCHORS output of the same bus and crosswalk at night">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -210,8 +210,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/d2n-08-trans.png"
-                         width="512" height="512" loading="lazy" decoding="async" alt="TRANS output of the same car and street at night">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="512" height="512" loading="lazy" decoding="async" alt="ANCHORS output of the same car and street at night">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -233,8 +233,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/n2d-10-trans.png"
-                         width="512" height="512" loading="lazy" decoding="async" alt="TRANS output of the same parked cars and street in daylight">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="512" height="512" loading="lazy" decoding="async" alt="ANCHORS output of the same parked cars and street in daylight">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -250,8 +250,8 @@
                   </div>
                   <div class="comparison-layer comparison-output">
                     <img src="./assets/comparisons/n2d-04-trans.png"
-                         width="512" height="512" loading="lazy" decoding="async" alt="TRANS output of the same highway in daylight">
-                    <span class="comparison-label" aria-hidden="true">TRANS</span>
+                         width="512" height="512" loading="lazy" decoding="async" alt="ANCHORS output of the same highway in daylight">
+                    <span class="comparison-label" aria-hidden="true">ANCHORS</span>
                   </div>
                   <span class="comparison-divider" aria-hidden="true"><span class="comparison-handle"></span></span>
                   <input class="comparison-range" type="range" min="0" max="100" value="50"
@@ -270,9 +270,9 @@
         <figure class="feature-figure">
           <a class="figure-link" href="./assets/pipeline.webp" aria-label="Open the full-resolution method diagram">
             <img src="./assets/pipeline.webp" width="1920" height="699" decoding="async"
-                 alt="The original TRANS method diagram. The left panel aligns features using target-domain anchors. The right panel matches higher-order source and translated feature relations.">
+                 alt="The ANCHORS method diagram. The left panel aligns features using target-domain anchors. The right panel matches higher-order source and translated feature relations.">
           </a>
-          <figcaption>Target-domain anchors supervise appearance adaptation, while intra-image feature relations supervise source-structure preservation.</figcaption>
+          <figcaption>In ANCHORS, target-domain anchors guide appearance adaptation, while intra-image feature relations preserve source structure.</figcaption>
         </figure>
         <div class="method-details">
           <div>
@@ -281,7 +281,7 @@
           </div>
           <div>
             <h3>Structural Preservation</h3>
-            <p>TRANS compares relations between feature-affinity profiles in the source and translated images. These higher-order relations capture spatial structure while reducing sensitivity to changes in local appearance.</p>
+            <p>ANCHORS compares relations between feature-affinity profiles in the source and translated images. These higher-order relations capture spatial structure while reducing sensitivity to changes in local appearance.</p>
           </div>
           <div>
             <h3>Latent Coupling</h3>
@@ -296,7 +296,7 @@
         <h2 class="title is-3 has-text-centered" id="quantitative">Quantitative Results</h2>
         <div class="table-section">
           <h3 id="natural-results">Natural-image translation</h3>
-          <p>Under the same SD-Turbo backbone, TRANS improves FID and DINO structure distance (DSD) over CycleGAN-Turbo in all four directions.</p>
+          <p>Under the same SD-Turbo backbone, ANCHORS improves FID and DINO structure distance (DSD) over CycleGAN-Turbo in all four directions.</p>
           <div class="table-scroll" role="region" aria-labelledby="natural-results" tabindex="0">
             <table aria-labelledby="natural-results">
               <colgroup span="2"></colgroup>
@@ -342,11 +342,11 @@
                 <td>Infinity</td> <td>41.1</td> <td>2.1</td> <td>126.4</td> <td>2.6</td> <td>38.9</td> <td>3.5</td> <td>52.8</td> <td>3.4</td>
               </tr>
               <tr class="our-results">
-                <th scope="row">TRANS</th>
+                <th scope="row">ANCHORS</th>
                 <td>SD-Turbo</td> <td>41.5</td> <td>1.5</td> <td>112.3</td> <td>2.0</td> <td>37.7</td> <td>2.5</td> <td>54.9</td> <td>3.1</td>
               </tr>
               <tr class="our-results">
-                <th scope="row">TRANS</th>
+                <th scope="row">ANCHORS</th>
                 <td>PixelGen</td> <td>37.8</td> <td>1.8</td> <td>109.2</td> <td>1.8</td> <td>36.2</td> <td>2.7</td> <td>53.0</td> <td>3.3</td>
               </tr>
               </tbody>
@@ -356,7 +356,7 @@
 
         <div class="table-section">
           <h3 id="medical-results">Medical cross-modality translation</h3>
-          <p>On the SynthRAD2023 benchmark, MRI and CT training subjects are disjoint. Paired images are used for evaluation. TRANS records the lowest FID among the compared methods in both directions.</p>
+          <p>On the SynthRAD2023 benchmark, MRI and CT training subjects are disjoint. Paired images are used for evaluation. ANCHORS records the lowest FID among the compared methods in both directions.</p>
           <div class="table-scroll" role="region" aria-labelledby="medical-results" tabindex="0">
             <table aria-labelledby="medical-results">
               <colgroup></colgroup>
@@ -397,7 +397,7 @@
                 <td>81.3</td> <td>0.0674</td> <td>17.6</td> <td>0.6535</td> <td>79.5</td> <td>0.0866</td> <td>15.1</td> <td>0.6133</td>
               </tr>
               <tr class="our-results">
-                <th scope="row">TRANS</th>
+                <th scope="row">ANCHORS</th>
                 <td>71.2</td> <td>0.0383</td> <td>20.7</td> <td>0.7896</td> <td>67.3</td> <td>0.0793</td> <td>15.6</td> <td>0.6616</td>
               </tr>
               </tbody>
@@ -411,32 +411,33 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered" id="qualitative">Qualitative Results</h2>
         <h3 class="subsection-heading">Natural images</h3>
+        <p class="has-text-centered mb-4">The two “Ours” columns show ANCHORS results with the SD2.1 and PixelGen backbones.</p>
         <div class="figure-grid">
           <figure>
             <a class="figure-link" href="./assets/horse-to-zebra.webp" aria-label="Open the full-resolution horse-to-zebra comparison">
               <img src="./assets/horse-to-zebra.webp" width="1920" height="1246" loading="lazy" decoding="async"
-                   alt="Horse-to-zebra outputs for the same input images, arranged in columns by baseline method and TRANS.">
+                   alt="Horse-to-zebra outputs for the same input images, arranged in columns by baseline method and ANCHORS.">
             </a>
             <figcaption>Horse → Zebra</figcaption>
           </figure>
           <figure>
             <a class="figure-link" href="./assets/zebra-to-horse.webp" aria-label="Open the full-resolution zebra-to-horse comparison">
               <img src="./assets/zebra-to-horse.webp" width="1920" height="1246" loading="lazy" decoding="async"
-                   alt="Zebra-to-horse outputs for the same input images, arranged in columns by baseline method and TRANS.">
+                   alt="Zebra-to-horse outputs for the same input images, arranged in columns by baseline method and ANCHORS.">
             </a>
             <figcaption>Zebra → Horse</figcaption>
           </figure>
           <figure>
             <a class="figure-link" href="./assets/day-to-night.webp" aria-label="Open the full-resolution day-to-night comparison">
               <img src="./assets/day-to-night.webp" width="1920" height="1246" loading="lazy" decoding="async"
-                   alt="Day-to-night driving scenes compared across the baseline methods and TRANS.">
+                   alt="Day-to-night driving scenes compared across the baseline methods and ANCHORS.">
             </a>
             <figcaption>Day → Night</figcaption>
           </figure>
           <figure>
             <a class="figure-link" href="./assets/night-to-day.webp" aria-label="Open the full-resolution night-to-day comparison">
               <img src="./assets/night-to-day.webp" width="1920" height="1246" loading="lazy" decoding="async"
-                   alt="Night-to-day driving scenes compared across the baseline methods and TRANS.">
+                   alt="Night-to-day driving scenes compared across the baseline methods and ANCHORS.">
             </a>
             <figcaption>Night → Day</figcaption>
           </figure>
@@ -446,9 +447,9 @@
         <figure class="feature-figure">
           <a class="figure-link" href="./assets/mri-ct.webp" aria-label="Open the full-resolution MRI and CT comparison">
             <img src="./assets/mri-ct.webp" width="1920" height="517" loading="lazy" decoding="async"
-                 alt="MRI-to-CT and CT-to-MRI comparisons showing source slices, baseline outputs, TRANS outputs, and paired targets.">
+                 alt="MRI-to-CT and CT-to-MRI comparisons showing source slices, paired targets, baseline outputs, and ANCHORS outputs.">
           </a>
-          <figcaption>Cross-modality translation on SynthRAD2023. The final column shows the paired targets used for evaluation. † denotes CycleGAN-Turbo.</figcaption>
+          <figcaption>Cross-modality translation on SynthRAD2023. Paired targets are in the second column, and ANCHORS outputs are in the final column (“Ours”). † denotes CycleGAN-Turbo.</figcaption>
         </figure>
       </div>
     </section>
@@ -478,7 +479,7 @@
     <section class="section project-section" aria-labelledby="bibtex">
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered" id="bibtex">BibTeX</h2>
-        <pre class="bibtex-entry"><code>@article{han2027trans,
+        <pre class="bibtex-entry"><code>@article{han2027anchors,
   title   = {Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation},
   author  = {Han, Geonhee and Kim, Youngseo and Kim, Dohyun and Park, Sehwan and Kim, Seung Wook and Seo, Paul Hongsuck},
   journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
