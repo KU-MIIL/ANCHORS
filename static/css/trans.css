@@ -109,7 +109,8 @@ a:focus-visible,
   text-align: left;
 }
 
-.project-section h3 {
+.project-section h3,
+.project-section .comparison-direction-title {
   margin-block-end: .55rem;
   font-size: 1.13rem;
   font-weight: 600;
@@ -175,7 +176,10 @@ a:focus-visible,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 3.5vw, 2.6rem);
-  margin-block-start: clamp(1.35rem, 3vw, 2rem);
+}
+
+.comparison-help:not([hidden]) + .comparison-directions {
+  margin-block-start: 1.25rem;
 }
 
 .project-section .comparison-direction-title {
