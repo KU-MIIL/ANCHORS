@@ -21,14 +21,20 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="50%">
-      <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-source.jpg" width="49%" alt="Horse running in a field"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-anchors.png" width="49%" alt="Translated zebra in the same pose"><br>
-      <em>Horse → Zebra</em>
-    </td>
-    <td align="center" width="50%">
-      <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-source.jpg" width="49%" alt="Zebra standing among trees"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-anchors.png" width="49%" alt="Translated horse among the same trees"><br>
-      <em>Zebra → Horse</em>
-    </td>
+    <td align="center" width="25%">Input</td>
+    <td align="center" width="25%">Ours</td>
+    <td align="center" width="25%">Input</td>
+    <td align="center" width="25%">Ours</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-source.jpg" width="100%" alt="Horse running in a field"></td>
+    <td align="center"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-anchors.png" width="100%" alt="Translated zebra in the same pose"></td>
+    <td align="center"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-source.jpg" width="100%" alt="Zebra standing among trees"></td>
+    <td align="center"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-anchors.png" width="100%" alt="Translated horse among the same trees"></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><em>Horse → Zebra</em></td>
+    <td align="center" colspan="2"><em>Zebra → Horse</em></td>
   </tr>
 </table>
 
