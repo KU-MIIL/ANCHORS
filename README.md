@@ -14,11 +14,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://arxiv.org/pdf/2612.22726">Paper&nbsp;(PDF)</a></strong>
-  ·
-  <strong><a href="https://arxiv.org/abs/2612.22726">arXiv</a></strong>
-  ·
   <strong><a href="https://ku-miil.github.io/ANCHORS/">Project&nbsp;Page</a></strong>
+  ·
+  <strong><a href="https://arxiv.org/abs/2612.22726">Paper</a></strong>
 </p>
 
 <p align="center">
