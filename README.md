@@ -19,15 +19,18 @@
   <strong><a href="https://arxiv.org/abs/2612.22726">Paper</a></strong>
 </p>
 
-<p align="center">
-  <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-source.jpg" width="23%" alt="Horse running in a field">
-  <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-anchors.png" width="23%" alt="Translated zebra in the same pose">
-  &nbsp;
-  <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-source.jpg" width="23%" alt="Zebra standing among trees">
-  <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-anchors.png" width="23%" alt="Translated horse among the same trees">
-  <br>
-  <em>Horse → Zebra (left) &nbsp; · &nbsp; Zebra → Horse (right)</em>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-source.jpg" width="49%" alt="Horse running in a field"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/h2z-01-anchors.png" width="49%" alt="Translated zebra in the same pose"><br>
+      <em>Horse → Zebra</em>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-source.jpg" width="49%" alt="Zebra standing among trees"><img src="https://ku-miil.github.io/ANCHORS/assets/comparisons/z2h-06-anchors.png" width="49%" alt="Translated horse among the same trees"><br>
+      <em>Zebra → Horse</em>
+    </td>
+  </tr>
+</table>
 
 Official implementation of **ANCHORS** for unpaired **Horse ↔ Zebra**
 translation with [SD-Turbo](https://huggingface.co/stabilityai/sd-turbo).
