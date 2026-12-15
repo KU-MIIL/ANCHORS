@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/train.py
+!/inference.py
+!/model.py
+!/losses.py
