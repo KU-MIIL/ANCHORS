@@ -139,7 +139,7 @@ def train(args, device, rank, world):
         gen = (gen_z + gen_h) / 2
         disc = (disc_z + disc_h) / 2
         # Compensate for DDP averaging only on globally gathered losses.
-        loss = (5 * afa + 4 * sp) * world + 0.1 * (gen + disc)
+        loss = (5 * afa + 1.0 * sp) * world + 0.1 * (gen + disc)
         loss.backward()
 
         norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
