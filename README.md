@@ -29,29 +29,25 @@
   <em>Horse → Zebra (left) &nbsp; · &nbsp; Zebra → Horse (right)</em>
 </p>
 
-**ANCHORS** learns image-to-image translation from unpaired examples. The running
-horse and the zebra among the trees come from different scenes. The model learns
-to change the animal’s appearance while preserving its pose and surroundings.
+Official implementation of **ANCHORS** for unpaired **Horse ↔ Zebra**
+translation with [SD-Turbo](https://huggingface.co/stabilityai/sd-turbo).
+A single LoRA adapter learns both directions. This release includes training and
+inference code only.
 
-This repository contains the official **SD-Turbo** implementation for **Horse ↔ Zebra**.
-Both directions share a single LoRA adapter. The guide below walks you through
-training your own adapter and using it to translate the test images.
-
-## 🧭 How ANCHORS works
+<details>
+<summary>Method overview</summary>
 
 [![ANCHORS aligns translated features with target anchors and preserves relationships between source patches](https://ku-miil.github.io/ANCHORS/assets/pipeline.webp)](https://ku-miil.github.io/ANCHORS/#method)
 
-- **Anchored Feature Alignment** uses patches from real target images as reference points. For horse-to-zebra translation, zebra features guide which parts of the translated image should change.
-- **Structural Preservation** compares how patches relate to one another before and after translation. This helps keep the animal’s outline and the layout of the scene intact.
+**Anchored Feature Alignment** uses target image patches as references for appearance.
+**Structural Preservation** matches relationships between patches in the source and
+translated images. Both objectives are implemented in [`losses.py`](losses.py).
 
-See [`losses.py`](losses.py) for both objectives and [`model.py`](model.py) for the shared SD-Turbo translator.
+</details>
 
-## 🚀 Getting started
+## Installation
 
-### Installation
-
-We tested the code with Python 3.12, PyTorch 2.9.1 and CUDA 12.8 on NVIDIA GPUs
-with BF16 support. Run the following commands from the same shell.
+Tested with Python 3.12, PyTorch 2.9.1 and CUDA 12.8 on NVIDIA GPUs with BF16 support.
 
 ```bash
 git clone https://github.com/KU-MIIL/ANCHORS.git
@@ -62,9 +58,14 @@ python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://downl
 python -m pip install -r requirements.txt
 ```
 
-### Horse2Zebra
+The pretrained models download automatically on first use. Training uses
+[DINOv2 ViT-B/14](https://github.com/facebookresearch/dinov2) for patch features
+and [CLIP ViT-B/32](https://github.com/openai/CLIP) for the
+[vision-aided discriminators](https://github.com/nupurkmr9/vision-aided-gan).
 
-Download Horse2Zebra from the original [CycleGAN dataset](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/blob/master/datasets/download_cyclegan_dataset.sh).
+## Dataset
+
+Download Horse2Zebra from the [CycleGAN dataset collection](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/blob/master/datasets/download_cyclegan_dataset.sh).
 
 ```bash
 mkdir -p ../data
@@ -72,36 +73,15 @@ curl -fL https://efrosgans.eecs.berkeley.edu/cyclegan/datasets/horse2zebra.zip -
 unzip -nq ../data/horse2zebra.zip -d ../data
 ```
 
-The commands keep the dataset and training outputs alongside the repository.
+| Domain | Training | Inference |
+| --- | --- | --- |
+| Horse | `trainA/` | `testA/` |
+| Zebra | `trainB/` | `testB/` |
 
-```text
-../
-├── ANCHORS/
-├── data/horse2zebra/
-│   ├── trainA/    # horses
-│   ├── trainB/    # zebras
-│   ├── testA/     # horses
-│   └── testB/     # zebras
-└── outputs/       # created during training and inference
-```
+## Training
 
-<details>
-<summary>Which pretrained models are downloaded?</summary>
-
-| Model | Role |
-| --- | --- |
-| [SD-Turbo](https://huggingface.co/stabilityai/sd-turbo) | Backbone for training and inference |
-| [DINOv2 ViT-B/14](https://github.com/facebookresearch/dinov2) | Patch features for alignment and structural preservation |
-| [CLIP ViT-B/32](https://github.com/openai/CLIP) | Visual features for the [vision-aided discriminators](https://github.com/nupurkmr9/vision-aided-gan) |
-
-The models download automatically on first use. The repository includes no datasets or trained adapters.
-
-</details>
-
-## ⚡ Training
-
-Start with a **500-step test run** to check the full workflow. This short run
-is meant to verify training and inference. Allow more updates for a converged model.
+The example below runs 500 steps on four GPUs to verify the setup.
+With `--batch-size 2`, each GPU processes two horses and two zebras per update.
 
 ```bash
 torchrun --standalone --nproc_per_node=4 train.py \
@@ -110,51 +90,16 @@ torchrun --standalone --nproc_per_node=4 train.py \
   --steps 500 --batch-size 2
 ```
 
-**Batch size is per domain, per GPU.** With the command above, each GPU processes
-two horses and two zebras together. Across four GPUs, each update uses eight
-horses and eight zebras in a single backward pass.
+For one GPU, replace `torchrun --standalone --nproc_per_node=4` with `python`.
 
-<details>
-<summary>Train on one GPU</summary>
+Checkpoints are saved every 500 steps (`--save-every`) and at the final step.
+To resume, add `--resume <checkpoint_path>` and increase `--steps` to the new total.
+Keep the dataset, GPU count, batch size and seed unchanged.
 
-```bash
-python train.py \
-  --data ../data/horse2zebra \
-  --output ../outputs/train \
-  --steps 500 --batch-size 2
-```
+## Inference
 
-This uses two horses and two zebras per update. If you run both examples, choose
-a separate output directory for each run.
-
-</details>
-
-<details>
-<summary>Save checkpoints and resume training</summary>
-
-By default, [`train.py`](train.py) saves a checkpoint every 500 updates and at
-the final step. Change the interval with `--save-every`.
-
-To continue the four-GPU example for another 500 updates, set `--steps` to
-**1,000 total updates** and pass the checkpoint saved by the first run.
-
-```bash
-torchrun --standalone --nproc_per_node=4 train.py \
-  --data ../data/horse2zebra \
-  --output ../outputs/train \
-  --resume ../outputs/train/ckpt_step00000500.pth \
-  --steps 1000 --batch-size 2
-```
-
-Keep the dataset, GPU count, batch size and seed unchanged when resuming.
-
-</details>
-
-## 🖼️ Inference
-
-The command below uses the checkpoint produced by the 500-step example.
-For a longer run, point `--checkpoint` to the file you want to evaluate.
-[`inference.py`](inference.py) loads the exponential moving average (EMA) of the adapter weights.
+Use the checkpoint from the example above or set `--checkpoint` to your own.
+The script loads the exponential moving average (EMA) of the adapter weights.
 
 ```bash
 python inference.py \
@@ -164,13 +109,8 @@ python inference.py \
   --direction both
 ```
 
-| Direction | Input | Output |
-| --- | --- | --- |
-| `h2z` · Horse → Zebra | `testA/` | `../outputs/images/h2z/` |
-| `z2h` · Zebra → Horse | `testB/` | `../outputs/images/z2h/` |
-
-Use `both` to translate both test sets in one run. The script writes **256 × 256 PNGs**.
-Choose a fresh output directory for each run to avoid filename collisions.
+Set `--direction` to `h2z`, `z2h` or `both`. The script saves 256 × 256 PNGs in
+the corresponding `h2z/` and `z2h/` subdirectories. Use a fresh output directory for each run.
 
 ## 📖 Citation
 
