@@ -1,14 +1,20 @@
-# ANCHORS · Horse ↔ Zebra
+# ANCHORS
 
-Train one SD-Turbo LoRA adapter for unpaired horse-to-zebra (H2Z) and
-zebra-to-horse (Z2H) translation. No datasets or checkpoints are included.
-Train the adapter locally before running inference.
+**Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation**<br>
+Geonhee Han, Youngseo Kim, Dohyun Kim, Sehwan Park, Seung Wook Kim, Paul Hongsuck Seo<br>
+**AAAI 2027** · [Paper](https://arxiv.org/abs/2612.22726) · [Project page](https://ku-miil.github.io/ANCHORS/)
+
+ANCHORS uses features from unpaired target images as anchors to guide translation.
+It preserves the structure of the source image by matching relationships between image patches.
+
+This repository provides the official **SD-Turbo implementation for Horse ↔ Zebra**.
+A single LoRA adapter learns both directions jointly. The release includes training
+and inference code. Datasets and trained adapters are not included.
 
 ## Setup
 
-Use Python 3.12 and a BF16-capable NVIDIA GPU. Run these commands from the
-repository root. The example uses CUDA 12.8 and keeps the environment,
-dataset and outputs outside the repository.
+We tested the code with Python 3.12, PyTorch 2.9.1 and CUDA 12.8 on NVIDIA GPUs
+with BF16 support. Run the commands below from the repository root.
 
 ```bash
 python3.12 -m venv ../.venv-anchors
@@ -17,49 +23,57 @@ python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://downl
 python -m pip install -r requirements.txt
 ```
 
-## Original sources
-
-| Resource | How to obtain it |
-|---|---|
-| [Horse2Zebra](https://efrosgans.eecs.berkeley.edu/cyclegan/datasets/horse2zebra.zip) | Download the [CycleGAN dataset](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/blob/master/datasets/download_cyclegan_dataset.sh) and extract the ZIP into `../data/`. |
-| [SD-Turbo](https://huggingface.co/stabilityai/sd-turbo) | Loaded automatically from Hugging Face for training and inference. |
-| [DINOv2 ViT-B/14](https://github.com/facebookresearch/dinov2) | Loaded automatically through Torch Hub during training. |
-| [OpenAI CLIP ViT-B/32](https://github.com/openai/CLIP) | Loaded automatically by [Vision-aided GAN](https://github.com/nupurkmr9/vision-aided-gan) during training. |
-
-Keep the original split names under `../data/horse2zebra/`.
+Download [Horse2Zebra](https://efrosgans.eecs.berkeley.edu/cyclegan/datasets/horse2zebra.zip)
+from the [CycleGAN dataset collection](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/blob/master/datasets/download_cyclegan_dataset.sh).
+Extract the archive into `../data/` and keep the original splits.
 
 | Domain | Training | Inference |
-|---|---|---|
+| --- | --- | --- |
 | Horse | `trainA/` | `testA/` |
 | Zebra | `trainB/` | `testB/` |
 
+The first run downloads [SD-Turbo](https://huggingface.co/stabilityai/sd-turbo).
+Training also loads [DINOv2 ViT-B/14](https://github.com/facebookresearch/dinov2) through Torch Hub
+and [CLIP ViT-B/32](https://github.com/openai/CLIP) via [Vision-aided GAN](https://github.com/nupurkmr9/vision-aided-gan).
+
 ## Training
 
-Replace `<steps>` with the desired number of optimizer updates. Each update
-uses one combined batch of horses and zebras for both directions and one
-backward pass. The default batch size is two images per domain per GPU.
+For a short test run on four GPUs, train for 500 optimizer updates.
+Each GPU processes two horses and two zebras per update by default.
 
 ```bash
-python train.py --data ../data/horse2zebra --output ../outputs/train --steps "<steps>"
+torchrun --standalone --nproc_per_node=4 train.py \
+  --data ../data/horse2zebra --output ../outputs/train \
+  --steps 500 --batch-size 2
 ```
 
-For multiple GPUs, replace `python train.py` with
-`torchrun --standalone --nproc_per_node="<gpu_count>" train.py`.
-
-Training saves checkpoints in `../outputs/train/` every 500 updates and at the
-final step. Set `--save-every` to change the interval. To continue training,
-add `--resume "<checkpoint_path>"` and increase `--steps` to the new total.
-Keep the same dataset, GPU count, batch size and seed.
+For one GPU, replace `torchrun --standalone --nproc_per_node=4` with `python`.
+Set `--steps` to the desired total number of updates. Training saves a checkpoint
+every 500 updates (`--save-every`) and at the final step. To resume, pass
+`--resume <checkpoint_path>` and increase `--steps`. Keep the same dataset,
+GPU count, batch size and seed.
 
 ## Inference
 
-Replace `<checkpoint_path>` with a file saved by your training run.
+Use a checkpoint from your own training run. The script uses the exponential
+moving average (EMA) of the adapter weights.
 
 ```bash
 python inference.py --data ../data/horse2zebra --output ../outputs/images \
   --checkpoint "<checkpoint_path>" --direction both
 ```
 
-Use `--direction h2z`, `z2h` or `both`. The script uses the EMA adapter and
-writes 256 × 256 PNGs to the corresponding direction folders. Choose a fresh
-output directory for each run.
+Choose `h2z` (horse → zebra), `z2h` (zebra → horse) or `both`.
+The script writes 256 × 256 PNGs to `h2z/` and `z2h/` under the output directory.
+Use a fresh output directory for each run.
+
+## Citation
+
+```bibtex
+@article{han2027anchors,
+  title   = {Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation},
+  author  = {Han, Geonhee and Kim, Youngseo and Kim, Dohyun and Park, Sehwan and Kim, Seung Wook and Seo, Paul Hongsuck},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year    = {2027}
+}
+```
