@@ -115,10 +115,13 @@ the corresponding `h2z/` and `z2h/` subdirectories. Use a fresh output directory
 ## 📖 Citation
 
 ```bibtex
-@article{han2027anchors,
-  title   = {Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation},
-  author  = {Han, Geonhee and Kim, Youngseo and Kim, Dohyun and Park, Sehwan and Kim, Seung Wook and Seo, Paul Hongsuck},
-  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year    = {2027}
+@misc{han2026unpairedimagetoimagetranslationanchored,
+  title={Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation},
+  author={Geonhee Han and Youngseo Kim and Dohyun Kim and Sehwan Park and Seung Wook Kim and Paul Hongsuck Seo},
+  year={2026},
+  eprint={2612.22726},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.22726},
 }
 ```
