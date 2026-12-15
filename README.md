@@ -116,12 +116,12 @@ the corresponding `h2z/` and `z2h/` subdirectories. Use a fresh output directory
 
 ```bibtex
 @misc{han2026unpairedimagetoimagetranslationanchored,
-  title={Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation},
-  author={Geonhee Han and Youngseo Kim and Dohyun Kim and Sehwan Park and Seung Wook Kim and Paul Hongsuck Seo},
-  year={2026},
-  eprint={2612.22726},
-  archivePrefix={arXiv},
-  primaryClass={cs.CV},
-  url={https://arxiv.org/abs/2612.22726},
+      title={Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation}, 
+      author={Geonhee Han and Youngseo Kim and Dohyun Kim and Sehwan Park and Seung Wook Kim and Paul Hongsuck Seo},
+      year={2026},
+      eprint={2612.22726},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.22726}, 
 }
 ```
