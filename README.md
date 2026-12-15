@@ -1,25 +1,24 @@
-<h1 align="center">⚓ ANCHORS</h1>
+<h1 align="center">Unpaired Image-to-Image Translation via Anchored Feature Alignment and Structural Preservation</h1>
 
-<h3 align="center">
-  Unpaired Image-to-Image Translation via<br>
-  Anchored Feature Alignment and Structural Preservation
-</h3>
+<p align="center"><strong>AAAI 2027</strong></p>
 
 <p align="center">
-  <a href="https://chaksseu.github.io/">Geonhee Han</a><sup>1</sup>,
-  <a href="https://youngseo-kim.com/">Youngseo Kim</a><sup>1</sup>,
-  <a href="https://dohyun-as.github.io/">Dohyun Kim</a><sup>1</sup>,
-  <a href="https://shp216.github.io/">Sehwan Park</a><sup>1</sup>,
-  <a href="https://seung-kim.github.io/seungkim/">Seung Wook Kim</a><sup>2</sup>,
-  <a href="https://phseo.github.io/">Paul Hongsuck Seo</a><sup>1</sup>
+  <a href="https://chaksseu.github.io/">Geonhee&nbsp;Han</a><sup>1</sup>,
+  <a href="https://youngseo-kim.com/">Youngseo&nbsp;Kim</a><sup>1</sup>,
+  <a href="https://dohyun-as.github.io/">Dohyun&nbsp;Kim</a><sup>1</sup>,
+  <a href="https://shp216.github.io/">Sehwan&nbsp;Park</a><sup>1</sup>,
+  <a href="https://seung-kim.github.io/seungkim/">Seung&nbsp;Wook&nbsp;Kim</a><sup>2</sup>,
+  <a href="https://phseo.github.io/">Paul&nbsp;Hongsuck&nbsp;Seo</a><sup>1</sup>
   <br>
-  <sup>1</sup>Korea University &nbsp;·&nbsp; <sup>2</sup>KAIST AI
+  <sup>1</sup>Korea&nbsp;University &nbsp;·&nbsp; <sup>2</sup>KAIST&nbsp;AI
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AAAI_2027-334155?style=for-the-badge" alt="AAAI 2027">
-  <a href="https://arxiv.org/abs/2612.22726"><img src="https://img.shields.io/badge/Paper-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Paper"></a>
-  <a href="https://ku-miil.github.io/ANCHORS/"><img src="https://img.shields.io/badge/Project_Page-196A77?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="Project Page"></a>
+  <strong><a href="https://arxiv.org/pdf/2612.22726">Paper&nbsp;(PDF)</a></strong>
+  ·
+  <strong><a href="https://arxiv.org/abs/2612.22726">arXiv</a></strong>
+  ·
+  <strong><a href="https://ku-miil.github.io/ANCHORS/">Project&nbsp;Page</a></strong>
 </p>
 
 <p align="center">
